@@ -2,7 +2,8 @@
 
 module.exports = async function (fastify, opts) {
   fastify.post('/', async function (request, reply) {
-    const msg = request.body
+    // Stamp the order with the time the store received it, for the sales analytics.
+    const msg = { ...request.body, orderDate: new Date().toISOString() }
     try {
       await fastify.sendMessage(Buffer.from(JSON.stringify(msg)))
     } catch (err) {
